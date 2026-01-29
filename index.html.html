@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Custom Palette Tribute for Kaouther</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;700;800&amp;family=Great+Vibes&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Pinyon+Script&amp;family=Cinzel:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "mauve-light": "#E0BBE4",
+                        "khaki-green": "#556B2F",
+                        "deep-black": "#0A0A0A",
+                        "soft-pink": "#FFC0CB",
+                        "luxury-gold": "#D4AF37"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                        "script": ["Pinyon Script", "cursive"],
+                        "vibes": ["Great Vibes", "cursive"],
+                        "cinzel": ["Cinzel", "serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --silk-gradient: linear-gradient(135deg, #0A0A0A 0%, #1a1f14 40%, #2e1a2e 70%, #0A0A0A 100%);
+            --glass-black: rgba(0, 0, 0, 0.75);
+            --mauve-glow: 0 0 20px rgba(224, 187, 228, 0.4);
+            --gold-accent: #D4AF37;
+        }
+        body {
+            background-color: #0A0A0A;
+            color: white;
+            min-height: 100vh;
+        }
+        .silk-bg {
+            background: var(--silk-gradient);
+            background-size: 400% 400%;
+            animation: silkFlow 15s ease infinite;
+        }
+        @keyframes silkFlow {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+        .portrait-glow {
+            box-shadow: 0 0 60px 10px rgba(255, 192, 203, 0.3), 0 0 100px 20px rgba(224, 187, 228, 0.2);
+        }
+        .glass-card {
+            background: var(--glass-black);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(224, 187, 228, 0.2);
+        }
+        .icon-3d {
+            background: linear-gradient(145deg, #6b8243, #455626);
+            border: 1px solid var(--gold-accent);
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.5), inset 1px 1px 2px rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        .icon-3d:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 20px rgba(224, 187, 228, 0.6);
+        }
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(15px, -20px) rotate(10deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .magical-btn {
+            background: linear-gradient(90deg, #556B2F, #D4AF37, #556B2F);
+            background-size: 200% auto;
+            transition: 0.5s;
+        }
+        .magical-btn:hover {
+            background-position: right center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display overflow-x-hidden silk-bg">
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<span class="material-symbols-outlined floating-element animate-float text-khaki-green" style="top: 15%; left: 10%; font-size: 40px;">eco</span>
+<span class="material-symbols-outlined floating-element animate-float text-mauve-light" style="top: 45%; right: 15%; font-size: 30px; animation-delay: 1s;">local_florist</span>
+<span class="material-symbols-outlined floating-element animate-float text-soft-pink" style="bottom: 20%; left: 20%; font-size: 25px; animation-delay: 2s;">spa</span>
+<span class="material-symbols-outlined floating-element animate-float text-khaki-green" style="top: 70%; right: 25%; font-size: 35px; animation-delay: 1.5s;">energy_savings_leaf</span>
+<span class="material-symbols-outlined floating-element animate-float text-mauve-light" style="top: 5%; right: 40%; font-size: 20px;">filter_vintage</span>
+</div>
+<div class="relative z-10 flex flex-col items-center w-full max-w-4xl mx-auto min-h-screen px-4 py-8">
+<nav class="w-full flex items-center justify-between mb-12">
+<div class="w-12 h-12 flex items-center justify-center rounded-full glass-card">
+<span class="material-symbols-outlined text-mauve-light">arrow_back_ios_new</span>
+</div>
+<span class="text-xs font-cinzel font-bold uppercase tracking-[0.5em] text-mauve-light/80">Elegance Pure</span>
+<div class="w-12 h-12 flex items-center justify-center rounded-full glass-card">
+<span class="material-symbols-outlined text-soft-pink fill-1">favorite</span>
+</div>
+</nav>
+<div class="relative group">
+<div class="absolute inset-0 portrait-glow rounded-full"></div>
+<div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-[3px] border-mauve-light/30 p-2 overflow-hidden bg-deep-black">
+<div class="w-full h-full rounded-full overflow-hidden border border-khaki-green/40">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCC0u1aSGkExq_KhiJ3mfRhUL1ij2ARcnDL8BDYezqAjAia8fdcBQ4YEgz9AVyI-2THF1_KKkFk70B1WAr-Uc5xI6GDW18wIgKfqmP6UyQUCcedNE8j4E0vEiLYKJSj_UeeFgCYbe9OnW-Gyg6oNETvQ8OpXzlPGNc7B16FI2h0Pj6B9GTztycoNmXUVXEN9Ap8IsrgWN8qc76wa1sXCHNX_B2CZ07WJxQ2DKKKvV_OIARHEgegp1PFxMoqYYVGEDfhXykY7z-tRFg');"></div>
+</div>
+<div class="absolute top-[60%] left-[35%] w-2 h-2 bg-soft-pink rounded-full blur-[2px] animate-pulse"></div>
+<div class="absolute top-[60%] right-[35%] w-2 h-2 bg-soft-pink rounded-full blur-[2px] animate-pulse"></div>
+</div>
+<div class="absolute -top-4 -right-4 w-14 h-14 flex items-center justify-center glass-card rounded-2xl shadow-xl border-soft-pink/20">
+<span class="material-symbols-outlined text-soft-pink">auto_awesome</span>
+</div>
+<div class="absolute bottom-4 -left-4 w-12 h-12 flex items-center justify-center glass-card rounded-xl border-khaki-green/20">
+<span class="material-symbols-outlined text-khaki-green">nature</span>
+</div>
+</div>
+<div class="mt-12 text-center">
+<h1 class="text-4xl md:text-6xl font-cinzel font-bold text-white tracking-wider drop-shadow-[0_2px_10px_rgba(224,187,228,0.5)]">
+                BENABOURA <span class="text-mauve-light">Kaouther</span>
+</h1>
+<div class="flex justify-center items-center gap-4 mt-6">
+<div class="h-[1px] w-16 bg-gradient-to-r from-transparent via-khaki-green to-transparent"></div>
+<span class="text-sm font-display font-medium uppercase tracking-[0.4em] text-khaki-green">Chlef's Finest Pearl</span>
+<div class="h-[1px] w-16 bg-gradient-to-r from-transparent via-khaki-green to-transparent"></div>
+</div>
+</div>
+<section class="mt-16 w-full max-w-2xl">
+<div class="glass-card p-10 md:p-14 rounded-[4rem] relative overflow-hidden text-center">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl text-mauve-light">format_quote</span>
+</div>
+<div class="space-y-8 relative z-10">
+<p class="font-script text-4xl md:text-5xl text-soft-pink leading-relaxed">
+                        Dans le jardin des âmes, fleurit Kaouther...
+                    </p>
+<p class="font-serif italic text-xl md:text-2xl text-white/90 tracking-wide">
+                        Grâce éternelle, éclat pur du ciel de Chlef.
+                    </p>
+<p class="font-script text-4xl md:text-5xl text-mauve-light leading-relaxed">
+                        Sourire étoilé aux fossettes magiques...
+                    </p>
+<p class="font-serif italic text-xl md:text-2xl text-white/90 tracking-wide">
+                        Sa bonté est un trésor, sa lumière est notre guide.
+                    </p>
+<p class="font-serif italic text-xl md:text-2xl text-white/90 tracking-wide">
+  Souris toujours, car ton sourire est une lumière silencieuse qui apaise les cœurs                    </p>
+  <p class="font-serif italic text-xl md:text-2xl text-white/90 tracking-wide">
+                        
+  et l’amour est né le 21 juillet 2007 </p>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages Anonymes – Kaouther</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        mauve: "#E0BBE4",
+        blacklux: "#0A0A0A",
+        gold: "#D4AF37"
+      }
+    }
+  }
+}
+</script>
+
+<style>
+body{
+  background:linear-gradient(135deg,#0A0A0A,#1f1a1f,#0A0A0A);
+  min-height:100vh;
+  color:white;
+}
+.glass{
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(224,187,228,0.3);
+}
+.magical{
+  background:linear-gradient(90deg,#556B2F,#D4AF37,#556B2F);
+  background-size:200%;
+  transition:.5s;
+}
+.magical:hover{background-position:right}
+</style>
+</head>
+
+<body class="flex items-center justify-center px-4">
+
+<section class="max-w-2xl w-full my-24">
+  <div class="glass p-10 rounded-3xl text-center">
+
+    <h1 class="text-3xl mb-4" style="color:#E0BBE4;">
+      💌 Message Anonyme
+    </h1>
+
+    <p class="text-white/70 italic mb-6">
+      Ton message est enregistré localement 🌙
+    </p>
+
+    <!-- FORMULAIRE -->
+    <form onsubmit="saveMessage(event)" class="space-y-4">
+
+      <textarea
+        id="messageInput"
+        required
+        placeholder="Ton message pour Kaouther..."
+        class="w-full min-h-[150px] rounded-xl bg-blacklux border border-white/20 p-4 text-white resize-none focus:outline-none focus:ring-2"
+      ></textarea>
+
+      <button
+        type="submit"
+        class="magical w-full py-3 rounded-xl font-bold uppercase"
+      >
+       Partager une pensée douce 💌
+      </button>
+
+      <p id="sent" class="hidden mt-3 italic" style="color:#E0BBE4;">
+        Message enregistré 💖
+      </p>
+
+    </form>
+
+    <!-- ACCÈS -->
+    <div class="mt-8">
+      <button onclick="askAccess()" class="text-sm underline" style="color:#E0BBE4;">
+        Accéder aux messages 🔐
+      </button>
+    </div>
+
+    <!-- AFFICHAGE -->
+    <div id="messagesBox" class="hidden mt-6 text-left space-y-3"></div>
+
+  </div>
+</section>
+
+<script>
+const ACCESS_CODE = "22";
+const STORAGE_KEY = "kaouther_messages";
+
+function saveMessage(e){
+  e.preventDefault();
+  const input = document.getElementById("messageInput");
+  const msg = input.value.trim();
+  if(!msg) return;
+
+  const messages = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  messages.push({ text: msg, date: new Date().toLocaleString() });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+
+  input.value = "";
+  document.getElementById("sent").classList.remove("hidden");
+}
+
+function askAccess(){
+  const code = prompt("Code d’accès 🔐");
+  if(code === ACCESS_CODE){
+    displayMessages();
+  } else {
+    alert("Code incorrect ❌");
+  }
+}
+
+function displayMessages(){
+  const box = document.getElementById("messagesBox");
+  const messages = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+  box.innerHTML = messages.length === 0
+    ? "<p class='italic text-white/60'>Aucun message.</p>"
+    : messages.map(m => `
+        <div class="glass p-3 rounded-lg">
+          <p>${m.text}</p>
+          <p class="text-xs text-white/40 mt-1">${m.date}</p>
+        </div>
+      `).join("");
+
+  box.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
+
+
+                  
+</div>
+<div class="mt-12 flex flex-col items-center">
+<div class="w-12 h-[1px] bg-luxury-gold mb-4"></div>
+<span class="text-[10px] font-bold uppercase tracking-[0.8em] text-luxury-gold">Honneur &amp; Beauté</span>
+</div>
+</div>
+</section>
+<section class="mt-24 w-full px-4 mb-48">
+<h3 class="text-center text-[11px] font-cinzel font-bold uppercase tracking-[0.6em] text-mauve-light/60 mb-12">L'Essence de sa Majesté</h3>
+<div class="grid grid-cols-4 md:grid-cols-8 gap-4 max-w-3xl mx-auto">
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">K</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">Kindness</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">A</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">Aura</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">O</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">Open</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">U</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">Unique</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">T</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">True</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">H</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">Heart</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">E</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">Elegance</span>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center icon-3d rounded-2xl cursor-pointer p-2">
+<span class="text-2xl font-serif font-bold text-white mb-1">R</span>
+<span class="text-[8px] uppercase tracking-tighter font-bold text-soft-pink/80">Radiance</span>
+</div>
+</div>
+</section>
+</div>
+<div class="fixed bottom-0 left-0 right-0 p-8 z-40 bg-gradient-to-t from-deep-black via-deep-black/80 to-transparent">
+<div class="max-w-md mx-auto flex flex-col gap-4">
+<button class="w-full flex items-center justify-center gap-3 bg-mauve-light text-deep-black py-5 rounded-2xl shadow-xl active:scale-95 transition-all font-bold tracking-widest text-sm uppercase">
+<span class="material-symbols-outlined fill-1">favorite</span>
+                Envoyer de l'Amour
+            </button>
+<button class="w-full flex items-center justify-center gap-3 magical-btn text-white py-5 rounded-2xl active:scale-95 transition-all relative overflow-hidden group">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+<span class="font-bold tracking-widest text-sm uppercase">Révéler la Magie</span>
+</button>
+</div>
+</div>
+<!-- CREDIT DE DEVELOPPEMENT -->
+<div class="w-full text-center py-6 mt-20">
+  <p class="text-[10px] uppercase tracking-[0.35em] text-mauve-light/60 font-cinzel">
+    Developed by 
+    <span class="text-soft-pink font-bold">DAHAMNI Abdel Aziz</span>
+    <br>
+    for 
+    <span class="text-luxury-gold font-bold">BENABOURA Kaouther</span>
+  </p>
+</div>
+
+</body></html>
